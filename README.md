@@ -281,7 +281,7 @@ The earlier integration checks used disposable test records and a separate tempo
 
 [`ci.yml`](./.github/workflows/ci.yml) runs on pushes, pull requests, and manual dispatches. It installs the locked npm dependencies with Node.js 24, runs `npm test`, checks backend JavaScript syntax, and builds the frontend. On non-PR runs, it uploads `client/dist/` as a seven-day GitHub Actions artifact.
 
-This is CI plus a downloadable build artifact; it does **not** automatically deploy the app. The planned hosting direction is a Render API, MongoDB Atlas, and a Vercel or Netlify frontend. Before deployment, the frontend API URL/proxy and backend CORS configuration must be set for the selected hosts, and production environment variables must be configured as platform secrets.
+This is CI plus a downloadable build artifact; it does **not** automatically deploy the app. For a separate frontend and API deployment, set `VITE_API_URL` on the frontend to the API service origin (without `/api`), and set `CLIENT_URL` on the API to the exact frontend origin. The API uses `CLIENT_URL` to allow credentialed CORS requests and secure cross-site dashboard cookies. Configure production environment variables as platform secrets.
 
 ## Troubleshooting and deployment notes
 

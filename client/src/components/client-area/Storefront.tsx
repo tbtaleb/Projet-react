@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { CartItem, Genre, Pack, PaymentStatus, Poster } from '../../type'
-import { apiRequest } from '../shared/api'
+import { apiRequest, apiUrl } from '../shared/api'
 import CartPanel from './cart/CartPanel'
 import CatalogSection from './catalog/CatalogSection'
 import PackSection from './catalog/PackSection'
@@ -159,9 +159,9 @@ function Storefront() {
     async function loadCatalog() {
       try {
         const [genresResponse, postersResponse, packsResponse] = await Promise.all([
-          fetch('/api/genres', { signal: controller.signal }),
-          fetch('/api/products', { signal: controller.signal }),
-          fetch('/api/packs', { signal: controller.signal }),
+          fetch(apiUrl('/api/genres'), { signal: controller.signal }),
+          fetch(apiUrl('/api/products'), { signal: controller.signal }),
+          fetch(apiUrl('/api/packs'), { signal: controller.signal }),
         ])
         if (!genresResponse.ok || !postersResponse.ok || !packsResponse.ok) {
           throw new Error('The shop API could not load the catalog.')

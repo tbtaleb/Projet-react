@@ -16,6 +16,7 @@ import {
   requireStaff,
   serializeUser,
 } from './adminAuth.js'
+import { createClientCorsMiddleware } from './cors.js'
 import { connectDatabase } from './database.js'
 import { ArtistRequest } from './models/ArtistRequest.js'
 import { Genre } from './models/Genre.js'
@@ -31,6 +32,7 @@ import {
 
 const app = express()
 const port = Number(process.env.PORT || 4000)
+app.use(createClientCorsMiddleware(process.env.CLIENT_URL || 'http://localhost:5173'))
 const uploadDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../uploads')
 const pricesBySize = { A3: 8000, A4: 4000 }
 const extensionsByMimeType = {
